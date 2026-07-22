@@ -182,6 +182,15 @@
     .form-success p { font-size: 0.9rem; color: var(--light); }
     .form-success .email-display { color: var(--accent); }
 
+    /* Error state */
+    .form-error {
+      display: none;
+      font-size: 0.85rem;
+      color: #ef4444;
+      text-align: center;
+      margin-top: 10px;
+    }
+
     /* ─── DIVIDER ─── */
     .divider {
       border: none;
@@ -318,7 +327,7 @@
     </p>
 
     <div class="form-wrap">
-      <form id="preregister-form" name="preregister-hero" novalidate>
+      <form id="preregister-form" novalidate>
         <div class="form-row">
           <input type="email" id="email" name="email" placeholder="Your work email" required autocomplete="email" />
         </div>
@@ -328,13 +337,13 @@
         </div>
         <button type="submit" class="btn-primary">Reserve my copy →</button>
         <p class="form-note">Free. Delivered to your inbox on 11 August 2026.</p>
+        <p class="form-error" id="form-error">Something went wrong — please try again or email hello@wider.community</p>
       </form>
 
       <div class="form-success" id="form-success">
         <div class="check">✓</div>
         <h3>You're in.</h3>
         <p>We'll send the Explainer to <span class="email-display" id="confirm-email"></span> on <strong>11 August</strong>.</p>
-        <p style="margin-top:12px;font-size:0.82rem;color:var(--muted);">Didn't receive a confirmation email? Drop us a note at <a href="mailto:board@wider.community" style="color:var(--accent);">board@wider.community</a> — we'll make sure you're on the list.</p>
       </div>
     </div>
   </div>
@@ -438,7 +447,7 @@
       <h2>Reserve your copy. Free. Arriving 11 August.</h2>
       <p class="sub">Join the founders, product owners, and finance leads who are getting the framework before their next AI decision.</p>
       <div class="form-wrap">
-        <form id="preregister-form-bottom" name="preregister-bottom" novalidate>
+        <form id="preregister-form-bottom" novalidate>
           <div class="form-row">
             <input type="email" id="email-bottom" name="email" placeholder="Your work email" required autocomplete="email" />
           </div>
@@ -448,12 +457,12 @@
           </div>
           <button type="submit" class="btn-primary">Send me the Explainer →</button>
           <p class="form-note">No spam. One email on launch day. Unsubscribe any time.</p>
+          <p class="form-error" id="form-error-bottom">Something went wrong — please try again or email hello@wider.community</p>
         </form>
         <div class="form-success" id="form-success-bottom">
           <div class="check">✓</div>
           <h3>You're in.</h3>
           <p>We'll send the Explainer to <span class="email-display" id="confirm-email-bottom"></span> on <strong>11 August</strong>.</p>
-          <p style="margin-top:12px;font-size:0.82rem;color:var(--muted);">Didn't receive a confirmation email? Drop us a note at <a href="mailto:board@wider.community" style="color:var(--accent);">board@wider.community</a> — we'll make sure you're on the list.</p>
         </div>
       </div>
     </section>
@@ -465,29 +474,60 @@
   </footer>
 
   <script>
-    function handleSubmit(form, emailInput, successEl, confirmEmailEl) {
-      form.addEventListener('submit', function (e) {
+    var LISTMONK_URL  = 'https://listmonk.wider.community/subscription/form';
+    var LISTMONK_LIST = '337b8253-bc6b-490e-923f-d22c17762a3b';
+
+    function handleSubmit(form, emailInput, successEl, confirmEmailEl, errorEl) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
-        var email = emailInput.value.trim();
+        const email = emailInput.value.trim();
         if (!email || !email.includes('@')) {
           emailInput.style.borderColor = '#ef4444';
           emailInput.focus();
           return;
         }
         emailInput.style.borderColor = '';
+        errorEl.style.display = 'none';
 
-        var btn = form.querySelector('button[type="submit"]');
+        const btn = form.querySelector('button[type="submit"]');
         btn.textContent = 'Reserving…';
         btn.disabled = true;
 
-        if (typeof gtag === 'function') {
-          gtag('event', 'preregister_token_economics', { email: email });
-        }
+        const firstName = form.querySelector('input[name="first_name"]')?.value.trim() || '';
+        const company   = form.querySelector('input[name="company"]')?.value.trim() || '';
+        const nameField = firstName && company ? firstName + ' | ' + company
+                        : firstName || company || '';
 
-        form.style.display = 'none';
-        confirmEmailEl.textContent = email;
-        successEl.style.display = 'block';
+        const body = new URLSearchParams({
+          email: email,
+          name:  nameField,
+          nonce: '',
+          l:     LISTMONK_LIST,
+        });
+
+        try {
+          // no-cors: Listmonk processes the request; response is opaque but data is captured
+          await fetch(LISTMONK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString(),
+          });
+
+          if (typeof gtag === 'function') {
+            gtag('event', 'preregister_token_economics', { email: email });
+          }
+
+          form.style.display = 'none';
+          confirmEmailEl.textContent = email;
+          successEl.style.display = 'block';
+
+        } catch (_) {
+          btn.textContent = form.id === 'preregister-form' ? 'Reserve my copy →' : 'Send me the Explainer →';
+          btn.disabled = false;
+          errorEl.style.display = 'block';
+        }
       });
     }
 
@@ -495,14 +535,16 @@
       document.getElementById('preregister-form'),
       document.getElementById('email'),
       document.getElementById('form-success'),
-      document.getElementById('confirm-email')
+      document.getElementById('confirm-email'),
+      document.getElementById('form-error')
     );
 
     handleSubmit(
       document.getElementById('preregister-form-bottom'),
       document.getElementById('email-bottom'),
       document.getElementById('form-success-bottom'),
-      document.getElementById('confirm-email-bottom')
+      document.getElementById('confirm-email-bottom'),
+      document.getElementById('form-error-bottom')
     );
   </script>
 
