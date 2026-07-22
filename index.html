@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Register: The Token Economics Explainer | Wider Labs</title>
+  <meta name="description" content="The only guide that shows you whether your AI will ever be profitable — cloud vs. on-premise, pricing sweet spot, unit cost. Launching 11 August. Register now." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pre-Register: The Token Economics Explainer | Wider Labs" />
+  <meta property="og:description" content="The only guide that shows you whether your AI will ever be profitable. Launching 11 August 2026." />
+  <meta property="og:type" content="website" />
+  <!-- <meta property="og:image" content="[OG image URL — dark card: 'Will your AI ever pay for itself?' + Wider logo]" /> -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0b0f1a;
+      --navy-mid: #111827;
+      --navy-card:#161d2e;
+      --border:   #1e2a3d;
+      --accent:   #3b82f6;
+      --accent-h: #2563eb;
+      --white:    #f8fafc;
+      --muted:    #94a3b8;
+      --light:    #cbd5e1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--navy);
+      padding: 80px 24px 72px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .subheadline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--light);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    /* ─── FORM ─── */
+    .form-wrap {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .form-row input[type="email"] { flex: 1; min-width: 180px; }
+
+    input[type="email"],
+    input[type="text"] {
+      width: 100%;
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 1rem;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    input::placeholder { color: var(--muted); }
+
+    .optional-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) { .optional-fields { grid-template-columns: 1fr; } }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 15px 24px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover { background: var(--accent-h); }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Inline success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .form-success .check {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .form-success h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-success p { font-size: 0.9rem; color: var(--light); }
+    .form-success .email-display { color: var(--accent); }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    p.body { font-size: 1.05rem; color: var(--light); margin-bottom: 18px; }
+
+    /* ─── WHAT YOU'LL LEARN ─── */
+    .learn-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .learn-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .learn-card strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .learn-card p { font-size: 0.9rem; color: var(--light); line-height: 1.55; }
+
+    /* ─── WHO IT'S FOR ─── */
+    .recognition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .recognition-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+    }
+
+    .recognition-card .quote {
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .recognition-card p { font-size: 0.88rem; color: var(--light); line-height: 1.55; }
+
+    /* ─── WHY WIDER LABS ─── */
+    .why-section { background: var(--navy-mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .why-section section { max-width: 760px; text-align: center; }
+
+    .why-section .body { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+    /* ─── BOTTOM CTA ─── */
+    .bottom-cta {
+      background: var(--navy-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bottom-cta section { text-align: center; }
+
+    .bottom-cta h2 { margin-bottom: 12px; }
+
+    .bottom-cta .sub { color: var(--light); font-size: 1rem; margin-bottom: 32px; }
+
+    .bottom-cta .form-wrap { margin: 0 auto; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="https://wider.community">Wider<span>Labs</span></a>
+    <span style="font-size:0.8rem;color:var(--muted);">Potential Unlocked</span>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Wider Labs — Launching 11 August 2026</div>
+    <h1>Will your AI ever pay for itself?</h1>
+    <p class="subheadline">
+      Most companies build AI without ever answering this question.
+      The Token Economics Explainer gives you the framework to find out — before the bills surprise you.
+    </p>
+
+    <div class="form-wrap">
+      <form id="preregister-form" name="preregister-hero" novalidate>
+        <div class="form-row">
+          <input type="email" id="email" name="email" placeholder="Your work email" required autocomplete="email" />
+        </div>
+        <div class="optional-fields">
+          <input type="text" name="first_name" placeholder="First name (optional)" autocomplete="given-name" />
+          <input type="text" name="company" placeholder="Company (optional)" autocomplete="organization" />
+        </div>
+        <button type="submit" class="btn-primary">Reserve my copy →</button>
+        <p class="form-note">Free. Delivered to your inbox on 11 August 2026.</p>
+      </form>
+
+      <div class="form-success" id="form-success">
+        <div class="check">✓</div>
+        <h3>You're in.</h3>
+        <p>We'll send the Explainer to <span class="email-display" id="confirm-email"></span> on <strong>11 August</strong>.</p>
+        <p style="margin-top:12px;font-size:0.82rem;color:var(--muted);">Didn't receive a confirmation email? Drop us a note at <a href="mailto:board@wider.community" style="color:var(--accent);">board@wider.community</a> — we'll make sure you're on the list.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SECTION 2: WHAT THIS IS -->
+  <section>
+    <div class="section-label">The Problem</div>
+    <h2>The question nobody in AI is asking — until the cloud bill lands.</h2>
+    <p class="body">Every AI interaction burns tokens. Every token costs money.</p>
+    <p class="body">
+      Whether your AI solution can survive financially until it becomes profitable — and what to charge,
+      how to deploy it, and where the break-even point is — is called <strong>token economics</strong>.
+    </p>
+    <p class="body">
+      It's the most important question in AI product development. And almost no company has ever done the math.
+    </p>
+    <p class="body">
+      <strong>The Token Economics Explainer</strong> is a practical guide for founders, product owners, and
+      finance leads who want to answer that question before they're exposed — not after.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SECTION 3: WHAT YOU'LL LEARN -->
+  <section>
+    <div class="section-label">What's Inside</div>
+    <h2>Five questions that decide whether your AI wins or dies.</h2>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <strong>Cost per unit of value</strong>
+        <p>What does each report, decision, processed document, or resolved case actually cost you in tokens and compute?</p>
+      </div>
+      <div class="learn-card">
+        <strong>Feasibility to profit</strong>
+        <p>Can your cumulative cost stay under cumulative value until you break even? We show you how to model it.</p>
+      </div>
+      <div class="learn-card">
+        <strong>The pricing sweet spot</strong>
+        <p>Where willingness-to-pay, per-unit cost, and margin intersect. Most companies guess. We'll show you the math.</p>
+      </div>
+      <div class="learn-card">
+        <strong>Cloud vs. on-premise — and when the answer flips</strong>
+        <p>At what volume does running your own hardware beat cloud API pricing? The answer is different for every business. We'll show you how to find yours.</p>
+      </div>
+      <div class="learn-card">
+        <strong>How costs change as you scale</strong>
+        <p>Caching, model right-sizing, fine-tuning, batch strategies: the optimisation roadmap that improves your unit economics over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SECTION 4: WHO IT'S FOR -->
+  <section>
+    <div class="section-label">Who It's For</div>
+    <h2>This is for you if any of these sound familiar.</h2>
+    <div class="recognition-grid">
+      <div class="recognition-card">
+        <div class="quote">"Our AI pilot worked — then the cloud bill arrived."</div>
+        <p>You built something that works, but the running cost surprised you and now nobody can tell you if production is viable. This guide puts the math in your hands.</p>
+      </div>
+      <div class="recognition-card">
+        <div class="quote">"We have a board mandate for AI but no idea what it will cost."</div>
+        <p>Leadership wants AI. Finance wants a model. You're in the middle with no framework. Token economics is the framework.</p>
+      </div>
+      <div class="recognition-card">
+        <div class="quote">"We're building AI and haven't had this conversation yet."</div>
+        <p>If you're in design or early build, this is the best time to read this — not after you've scaled something that doesn't pencil out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: WHY WIDER LABS -->
+  <div class="why-section">
+    <section>
+      <div class="section-label">Why Wider Labs</div>
+      <h2>We built the methodology. Now we're sharing the framework.</h2>
+      <p class="body">
+        Wider Labs is the AI delivery team for companies too complex for a freelancer and too small for an enterprise vendor.
+        We bring full AI teams — product management, engineering, data engineering, MLOps — and we price our work by value
+        unit, not by headcount hour.
+      </p>
+      <p class="body">
+        Token economics is our signature discipline. It's how we decide <strong>before</strong> anything is built at scale
+        whether the solution will survive financially, how to price it, and where to run it.
+      </p>
+      <p class="body">
+        We've worked this framework across healthcare, financial services, and education in the Gulf and Southeast Asia.
+        Now we're making it available to every founder, product owner, and CFO who needs it.
+      </p>
+    </section>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <section>
+      <h2>Reserve your copy. Free. Arriving 11 August.</h2>
+      <p class="sub">Join the founders, product owners, and finance leads who are getting the framework before their next AI decision.</p>
+      <div class="form-wrap">
+        <form id="preregister-form-bottom" name="preregister-bottom" novalidate>
+          <div class="form-row">
+            <input type="email" id="email-bottom" name="email" placeholder="Your work email" required autocomplete="email" />
+          </div>
+          <div class="optional-fields">
+            <input type="text" name="first_name" placeholder="First name (optional)" autocomplete="given-name" />
+            <input type="text" name="company" placeholder="Company (optional)" autocomplete="organization" />
+          </div>
+          <button type="submit" class="btn-primary">Send me the Explainer →</button>
+          <p class="form-note">No spam. One email on launch day. Unsubscribe any time.</p>
+        </form>
+        <div class="form-success" id="form-success-bottom">
+          <div class="check">✓</div>
+          <h3>You're in.</h3>
+          <p>We'll send the Explainer to <span class="email-display" id="confirm-email-bottom"></span> on <strong>11 August</strong>.</p>
+          <p style="margin-top:12px;font-size:0.82rem;color:var(--muted);">Didn't receive a confirmation email? Drop us a note at <a href="mailto:board@wider.community" style="color:var(--accent);">board@wider.community</a> — we'll make sure you're on the list.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © Wider Labs 2026 · <a href="https://wider.community">wider.community</a> · Potential Unlocked
+  </footer>
+
+  <script>
+    function handleSubmit(form, emailInput, successEl, confirmEmailEl) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var email = emailInput.value.trim();
+        if (!email || !email.includes('@')) {
+          emailInput.style.borderColor = '#ef4444';
+          emailInput.focus();
+          return;
+        }
+        emailInput.style.borderColor = '';
+
+        var btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Reserving…';
+        btn.disabled = true;
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'preregister_token_economics', { email: email });
+        }
+
+        form.style.display = 'none';
+        confirmEmailEl.textContent = email;
+        successEl.style.display = 'block';
+      });
+    }
+
+    handleSubmit(
+      document.getElementById('preregister-form'),
+      document.getElementById('email'),
+      document.getElementById('form-success'),
+      document.getElementById('confirm-email')
+    );
+
+    handleSubmit(
+      document.getElementById('preregister-form-bottom'),
+      document.getElementById('email-bottom'),
+      document.getElementById('form-success-bottom'),
+      document.getElementById('confirm-email-bottom')
+    );
+  </script>
+
+</body>
+</html>
